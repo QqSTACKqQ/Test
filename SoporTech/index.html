@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoporTech | Gestión de soportes técnicos</title>
+<link rel="icon" type="image/png" href="Img/logo.png">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header id="inicio">
+  <a class="marca" href="#inicio"><img src="Img/logo.png" alt=""><span>SoporTech</span></a>
+  <nav aria-label="Menú principal">
+    <a href="#inicio">Inicio</a><a href="#crear">Crear soporte</a><a href="#seguimiento">Seguimiento</a><a href="#incidentes">Incidentes</a><a href="#contacto">Contacto</a>
+  </nav>
+</header>
+<main>
+  <section class="indicadores" aria-label="Indicadores">
+    <div class="caja azul"><b id="n-total">0</b>Total</div>
+    <div class="caja amarillo"><b id="n-pend">0</b>Pendientes</div>
+    <div class="caja verde"><b id="n-sol">0</b>Solucionados</div>
+    <div class="caja rojo"><b id="n-crit">0</b>Críticos pendientes</div>
+  </section>
+
+  <section class="destacados" id="destacados" aria-label="Resumen"></section>
+
+  <section id="crear" class="panel">
+    <h2>Crear soporte</h2>
+    <form id="form-soporte">
+      <label>Usuario<input id="f-usuario" required></label>
+      <label>Área<input id="f-area" required placeholder="Ej: Ventas"></label>
+      <label>Categoría<select id="f-cat"><option>Hardware</option><option>Internet</option><option>Impresoras</option><option>Software</option></select></label>
+      <label>Prioridad<select id="f-pri"><option>Baja</option><option selected>Media</option><option>Crítica</option></select></label>
+      <label class="ancho">Observación<textarea id="f-obs" rows="2" required placeholder="Describe el problema"></textarea></label>
+      <div class="ancho"><button type="submit">Guardar soporte</button> <button type="reset" class="suave">Limpiar</button></div>
+      <p id="msg-ok" class="ancho ok" role="status"></p>
+    </form>
+  </section>
+
+  <section id="seguimiento" class="panel">
+    <h2>Seguimiento de soportes</h2>
+    <div class="filtros">
+      <select id="filtro" aria-label="Buscar en"><option value="todos">Todos los campos</option><option value="usuario">Nombre</option><option value="area">Área</option><option value="obs">Observación</option></select>
+      <input type="search" id="texto" placeholder="Buscar..." aria-label="Texto a buscar">
+      <select id="f-estado" aria-label="Estado"><option value="">Cualquier estado</option><option>Pendiente</option><option>Solucionado</option></select>
+    </div>
+    <div class="tabla"><table>
+      <thead><tr><th>N.º</th><th>Usuario</th><th>Área</th><th>Observación</th><th>Prioridad</th><th>Estado</th><th>Acción</th></tr></thead>
+      <tbody id="lista"></tbody>
+    </table></div>
+    <p id="sin-resultados" hidden>No se encontraron soportes.</p>
+  </section>
+
+  <section id="incidentes" class="panel">
+    <h2>Incidentes frecuentes</h2>
+    <div id="barras"></div>
+  </section>
+</main>
+<footer id="contacto">
+  <p><strong>SoporTech</strong></p>
+  <p>Plataforma web para el registro, control y seguimiento de soportes técnicos.</p>
+  <p>Autor: Santiago Muñoz Beltran | Ficha 3336533 | Versión 1.1 | 2026</p>
+  <p>SENA – Tecnólogo en Desarrollo Multimedia y Web</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
